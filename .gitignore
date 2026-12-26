@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+
+# Orca generated typings & local shots
+.orca/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Local databases, scratch exports & previews (never commit real local data)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.png
+!docs/assets/*.png
+*.preview.html
+scratch/

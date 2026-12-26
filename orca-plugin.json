@@ -1,0 +1,58 @@
+{
+  "manifestVersion": 2,
+  "id": "daily-ledger",
+  "name": "每日决策战报 / Orca Daily Ledger",
+  "version": "0.3.0",
+  "description": "Orca 每日决策与任务战报看板（Daily Ledger）：推进中事项实时客观进度条与预计完成时间（ETA）、多源只读成果挖掘与安全一键打开抽屉、本地零 Token 智能 Deadline 与难易度评估、100-50 分满意度闭环统计、380px 窄栏自适应排版，以及带二次确认护栏的 Google 日历幂等同步。",
+  "author": {
+    "name": "Drumondxia",
+    "url": "https://github.com/Drumondxia"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Drumondxia/orca-daily-ledger",
+  "repository": "https://github.com/Drumondxia/orca-daily-ledger",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "daily-ledger",
+        "title": "每日决策战报",
+        "icon": "bar-chart-3",
+        "entry": "src/panel.html",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-panel",
+        "title": "每日决策战报：打开或收起右侧栏",
+        "action": "sidebar.right.toggle"
+      },
+      {
+        "id": "refresh",
+        "title": "每日决策战报：立即刷新"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "daily-ledger-badge",
+        "text": "今日已清零",
+        "icon": "bar-chart-3",
+        "tone": "neutral",
+        "tooltip": "点击打开每日决策战报面板",
+        "alignment": "right",
+        "command": "open-panel"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

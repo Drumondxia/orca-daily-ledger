@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日决策战报</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header class="topbar">
+      <div class="title-block">
+        <div class="title-row">
+          <h1 id="pageTitle">每日决策战报</h1>
+          <span class="status-pill" id="todayPill">加载中…</span>
+          <button type="button" class="pending-refresh-pill" id="pendingRefreshPill" hidden title="后台检测到新动态，点击立即刷新">● 有新动态</button>
+        </div>
+        <p id="pageSub">严格只读采集本机 Orca 三端指令与事项库 · 北京时间 Asia/Shanghai</p>
+      </div>
+      <div class="controls">
+        <div class="date-nav" aria-label="日期切换">
+          <button type="button" class="icon-btn" id="prevDayBtn" title="前一天" aria-label="前一天">‹</button>
+          <select id="dateSelect" aria-label="选择日期"></select>
+          <button type="button" class="icon-btn" id="nextDayBtn" title="后一天" aria-label="后一天">›</button>
+          <button type="button" class="ghost-btn" id="todayBtn" hidden>今日</button>
+        </div>
+        <button type="button" class="ghost-btn" id="refreshBtn" title="手动刷新数据">刷新</button>
+      </div>
+    </header>
+
+    <!-- Compact 1-row 4-cell KPI strip -->
+    <section class="kpi-strip" aria-label="核心指标速览">
+      <article class="kpi-cell" id="kpiPendingCell" style="--dl-kpi-accent: var(--dl-c1);">
+        <div class="kpi-cell-top">
+          <span class="kpi-label">推进中待办</span>
+          <span class="kpi-val" id="kpiPendingVal">-</span>
+        </div>
+        <div class="kpi-sub" id="kpiPendingSub">正在读取事项…</div>
+      </article>
+      <article class="kpi-cell" id="kpiSatCell" style="--dl-kpi-accent: var(--dl-c2);">
+        <div class="kpi-cell-top">
+          <span class="kpi-label">平均满意度</span>
+          <span class="kpi-val" id="kpiSatVal">--</span>
+        </div>
+        <div class="kpi-sub" id="kpiSatSub">已评 0 件</div>
+      </article>
+      <article class="kpi-cell" id="kpiOwnerCell" style="--dl-kpi-accent: var(--dl-c4);">
+        <div class="kpi-cell-top">
+          <span class="kpi-label">三端对话</span>
+          <span class="kpi-val" id="kpiOwnerVal">-</span>
+        </div>
+        <div class="kpi-sub" id="kpiOwnerSub">电脑 · 微信 · 手机</div>
+      </article>
+      <article class="kpi-cell" id="kpiDecisionCell" style="--dl-kpi-accent: var(--dl-c3);">
+        <div class="kpi-cell-top">
+          <span class="kpi-label">决策铁律</span>
+          <span class="kpi-val" id="kpiDecisionVal">-</span>
+        </div>
+        <div class="kpi-sub" id="kpiDecisionSub">拍板 · 卡点 · 铁律</div>
+      </article>
+    </section>
+
+    <div class="tabs-bar">
+      <div class="tabs" role="tablist" aria-label="战报视图切换">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tasks">
+          今日任务 <span class="tab-count" id="tabTasksCount">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="overview">全景图表</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="decisions">决策与铁律</button>
+      </div>
+    </div>
+
+    <div class="warning-box" id="warningBox" hidden role="status"></div>
+    <div class="toast-box" id="actionToast" hidden role="status"></div>
+
+    <!-- TAB 1 (Default): Focused Today's Tasks -->
+    <section class="tab-pane active" id="pane-tasks" role="tabpanel">
+      <div class="panel tasks-panel">
+        <div class="tasks-toolbar">
+          <div class="toolbar-group toolbar-primary-row">
+            <div class="seg-switch" id="streamModeSwitch" role="group" aria-label="内容范围切换">
+              <button type="button" class="seg-btn active" data-mode="tasks">今日任务</button>
+              <button type="button" class="seg-btn" data-mode="all_chat">全部三端对话</button>
+            </div>
+            <button type="button" class="sub-toggle-btn" id="toggleSubItemsBtn" hidden title="展开或折叠专职 Bot 派生子单">含专职子单</button>
+          </div>
+
+          <div class="toolbar-group calendar-toolbar">
+            <button type="button" class="cal-batch-btn" id="syncDayCalBtn" title="仅推送当日未完结的正式事项单至 Google 日历（点击先预览确认，单次上限 15 条）">
+              <span class="cal-btn-long">📅 推送当日待办至日历</span>
+              <span class="cal-btn-short">📅 推日历</span>
+              <span class="cal-batch-badge" id="unsyncedCountBadge">0</span>
+            </button>
+            <label class="auto-sync-toggle" title="默认关闭；开启后仅自动推送新产生的当日正式事项，不会回刷历史事项">
+              <input type="checkbox" id="autoSyncToggle" />
+              <span class="auto-sync-long">自动同步新 Deadline</span>
+              <span class="auto-sync-short">自动同步</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tasks-filter-row">
+          <div class="filter-pills" id="statusFilters" role="group" aria-label="按事项状态筛选">
+            <button type="button" class="pill-btn" data-sfilter="active">推进中/待办</button>
+            <button type="button" class="pill-btn" data-sfilter="pending_rating">已完工·待评价</button>
+            <button type="button" class="pill-btn" data-sfilter="rated">已评价</button>
+            <button type="button" class="pill-btn active" data-sfilter="all">全部</button>
+          </div>
+          <span class="meta-help-icon" title="点击标题展开成果与进展详情 · 点 Deadline 改期 · 点难易度校准 · 已完工/待拍板点「✓ 验收评分」打分">ⓘ</span>
+        </div>
+
+        <!-- Inline Bulk Calendar Confirmation Guardrail -->
+        <div class="bulk-confirm-bar" id="bulkConfirmBar" hidden role="region" aria-label="批量推送日历确认"></div>
+
+        <div class="tasks-meta-bar">
+          <span id="tasksSummaryText">共 0 项</span>
+          <span class="panel-note meta-help-text">点标题看成果详情 · 点 Deadline 改期 · 已完工/待拍板点「✓ 验收评分」打分</span>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Overview Charts & Satisfaction Stats -->
+    <section class="tab-pane" id="pane-overview" role="tabpanel">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">满意度统计</h2>
+            <div class="panel-note" id="satOverviewNote">按当前视图已打分事项实时统计，≤ 70 分自动进入改进提醒</div>
+          </div>
+          <div class="sat-mini-pills" id="satMiniPills"></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="subhead">按 Bot 满意度均分</div>
+            <div class="hbar-list" id="botSatBars"></div>
+          </div>
+          <div>
+            <div class="subhead">低分（≤ 70 分）改进项提醒</div>
+            <div class="low-score-list" id="lowScoreList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="hourlyTitle">全天分时段三端对话节奏（悬停柱子看明细）</h2>
+            <div class="panel-note" id="hourlyNote">按本地时区小时聚合</div>
+          </div>
+          <div class="legend" id="hourlyLegend">
+            <span class="legend-item"><span class="dot" style="background: var(--dl-c1);"></span>Orca 电脑端 (<span id="lgPc">0</span>)</span>
+            <span class="legend-item"><span class="dot" style="background: var(--dl-c2);"></span>微信 ClawBot (<span id="lgWx">0</span>)</span>
+            <span class="legend-item"><span class="dot" style="background: var(--dl-c3);"></span>Orca 手机端 (<span id="lgMb">0</span>)</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <svg class="bar-svg" id="hourlyChart" viewBox="0 0 760 210" aria-label="分时段三端对话堆叠柱状图"></svg>
+          <div class="tooltip" id="chartTooltip"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="botBarsTitle">各常驻 Bot 当日任务承接量</h2>
+            <span class="panel-note">按事项单归属统计</span>
+          </div>
+          <div class="hbar-list" id="botBars"></div>
+          <div class="status-strip" id="statusStrip"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">四层去噪漏斗</h2>
+            <span class="panel-note">从系统原始唤醒到真实决策</span>
+          </div>
+          <div class="funnel" id="funnelList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Decisions & Rules -->
+    <section class="tab-pane" id="pane-decisions" role="tabpanel">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" id="rulesTitle">当日新增长期铁律（MEMORY.md）</h2>
+          <span class="panel-note" id="rulesSourceNote">自动提取自主控 Bot MEMORY.md</span>
+        </div>
+        <div class="rule-list" id="ruleList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" id="decisionsTitle">当日主人拍板与 Needs you 决策点</h2>
+          <span class="panel-note">自动采集自 bot-items.sqlite 事件流</span>
+        </div>
+        <div class="event-list" id="decisionEventList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="timelineTitle">当日三端对话时间线</h2>
+            <div class="panel-note">按本地时间顺序展示通道、会话标题与首句摘要，防遗忘</div>
+          </div>
+          <div class="filter-pills" id="channelFilters" role="group" aria-label="按通道筛选">
+            <button type="button" class="pill-btn active" data-channel="all">全部</button>
+            <button type="button" class="pill-btn" data-channel="pc">电脑</button>
+            <button type="button" class="pill-btn" data-channel="wx">微信</button>
+            <button type="button" class="pill-btn" data-channel="mb">手机</button>
+          </div>
+        </div>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./panel.ts"></script>
+</body>
+</html>
