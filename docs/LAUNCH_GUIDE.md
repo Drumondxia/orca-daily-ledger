@@ -1,6 +1,8 @@
-# 开源发布与 Orca 社区插件市场维护指南
+# Daily Ledger for Orca 开源发布与 Orca 社区插件市场维护指南
 
-本指南面向项目维护者，完整梳理将 `orca-daily-ledger` 发布至 GitHub 公开仓库并接入 **Orca 官方社区插件市场** 的标准校验、版本迭代与防踩坑规范。
+[![Orca Plugin](https://img.shields.io/badge/Orca-Plugin_v0.3.1-0ea5e9?style=flat-square)](https://github.com/Drumondxia/orca-daily-ledger)
+
+本指南面向项目维护者，完整梳理将 `Daily Ledger for Orca`（仓库 `orca-daily-ledger`）发布至 GitHub 公开仓库并接入 **Orca 官方社区插件市场** 的标准校验、版本迭代与防踩坑规范。
 
 > [!CAUTION]
 > **发布前必读——两条不可逆防踩坑红线（基于 `stablyai/orca-community-plugins` 官方规范）**
@@ -55,13 +57,13 @@ git push -u origin main
 1. 在已校验通过的 `main` 提交上创建附注标签（Annotated Tag）并推送：
 
 ```bash
-git tag -a v0.3.0 -m "Release v0.3.0 — Orca Daily Ledger"
-git push origin v0.3.0
+git tag -a v0.3.1 -m "Release v0.3.1 — Daily Ledger for Orca"
+git push origin v0.3.1
 ```
 
 2. 前往 GitHub 仓库 → **Releases** → **Draft a new release**（或使用 `gh release create`）：
-   - **Choose a tag**：选择 `v0.3.0`
-   - **Release title**：`v0.3.0 — Orca Daily Ledger (每日决策战报)`
+   - **Choose a tag**：选择 `v0.3.1`
+   - **Release title**：`v0.3.1 — Daily Ledger for Orca (每日决策战报)`
    - **Description**：简明列出核心特性（推进中进度条 + ETA、一键直达成果与安全白名单抽屉、本地零 Token 智能 Deadline/难易度评估、满意度闭环、Google 日历二次确认幂等推送、严格只读架构）并附安装命令与 `contentHash` 校验信息。
    - 点击 **Publish release**。
 
@@ -76,8 +78,9 @@ git push origin v0.3.0
    - 可顺带添加辅助发现标签：`orca`、`ai-agents`、`productivity`、`kanban`、`google-calendar`。
 2. 确认仓库满足官方收录的全部前提条件：
    - 仓库为 **Public**，默认分支根目录包含合法的 `orca-plugin.json`；
+   - 插件 `id` 不以 `orca-` 开头、`name` 及其英文段均不以 `Orca` 开头（如 `每日决策战报 · Daily Ledger for Orca`，避免触发社区目录 `reserved-name` 拦截）；
    - `orca plugin validate .`、`orca plugin check .`、`orca plugin release-entry .` 全绿通过；
-   - 存在与 `orca-plugin.json` 中 `version` 对应的 Git Tag（`v0.3.0`）与公开 Release；
+   - 存在与 `orca-plugin.json` 中 `version` 对应的 Git Tag（`v0.3.1`）与公开 Release；
    - 插件包总大小与文件数量均远低于官方限制。
 3. 收录生效后，用户即可在 Orca 插件市场直接搜索 **「每日决策战报」** 或 **「Daily Ledger」** 一键安装，或执行：
 
@@ -87,27 +90,27 @@ orca plugin install Drumondxia/orca-daily-ledger
 
 ---
 
-## 步骤 4：后续版本迭代规范（以 `v0.3.1` 为例）
+## 步骤 4：后续版本迭代规范（以 `v0.3.2` 为例）
 
 牢记 **`releases.lock.json` 不可变追加原则**，每次发布修复或新特性时严格按以下顺序操作：
 
 1. 修改代码、单测与文档；
-2. 递增 `orca-plugin.json` 中的 `"version"`（例如 `"0.3.0"` → `"0.3.1"`）；
+2. 递增 `orca-plugin.json` 中的 `"version"`（例如 `"0.3.1"` → `"0.3.2"`）；
 3. 本地跑通全套校验并提交：
    ```bash
    orca plugin validate .
    orca plugin check .
    orca plugin test .
-   git commit -am "release: bump version to v0.3.1"
+   git commit -am "release: bump version to v0.3.2"
    orca plugin release-entry .
    ```
 4. 推送 `main` 分支并打**新的递增版本 Tag**（绝不覆写旧 Tag）：
    ```bash
    git push origin main
-   git tag -a v0.3.1 -m "Release v0.3.1"
-   git push origin v0.3.1
+   git tag -a v0.3.2 -m "Release v0.3.2 — Daily Ledger for Orca"
+   git push origin v0.3.2
    ```
-5. 在 GitHub 发布对应的 `v0.3.1` Release。
+5. 在 GitHub 发布对应的 `v0.3.2` Release。
 
 ---
 

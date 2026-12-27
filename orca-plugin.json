@@ -1,8 +1,8 @@
 {
   "manifestVersion": 2,
   "id": "daily-ledger",
-  "name": "每日决策战报 / Orca Daily Ledger",
-  "version": "0.3.0",
+  "name": "每日决策战报 · Daily Ledger for Orca",
+  "version": "0.3.1",
   "description": "Orca 每日决策与任务战报看板（Daily Ledger）：推进中事项实时客观进度条与预计完成时间（ETA）、多源只读成果挖掘与安全一键打开抽屉、本地零 Token 智能 Deadline 与难易度评估、100-50 分满意度闭环统计、380px 窄栏自适应排版，以及带二次确认护栏的 Google 日历幂等同步。",
   "author": {
     "name": "Drumondxia",

@@ -1,10 +1,10 @@
 <div align="center">
 
-# Orca Daily Ledger
+# Daily Ledger for Orca
 
 [简体中文](./README.md) | **English**
 
-[![Orca Plugin](https://img.shields.io/badge/Orca-Plugin_v0.3.0-0ea5e9?style=flat-square)](https://github.com/Drumondxia/orca-daily-ledger)
+[![Orca Plugin](https://img.shields.io/badge/Orca-Plugin_v0.3.1-0ea5e9?style=flat-square)](https://github.com/Drumondxia/orca-daily-ledger)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](./LICENSE)
 [![Local-Only & Zero Telemetry](https://img.shields.io/badge/Privacy-Local--Only_%26_Zero_Telemetry-8b5cf6?style=flat-square)](#privacy--read-only-security-architecture)
 [![Platform](https://img.shields.io/badge/Platform-Windows_%26_macOS-64748b?style=flat-square)](#installation)
@@ -15,7 +15,7 @@
 
 ---
 
-## Why Orca Daily Ledger?
+## Why Daily Ledger for Orca?
 
 If you run multiple resident Bots and background Workers across **Orca Desktop, Orca Mobile, and WeChat ClawBot**, four friction points show up fast:
 
@@ -24,7 +24,7 @@ If you run multiple resident Bots and background Workers across **Orca Desktop, 
 3. **Opaque in-progress tasks**: Without opening multiple threads, it is hard to tell what stage a complex task has reached, how much remains, or whether it is waiting on your approval.
 4. **Scattered deliverables**: Preview URLs, GitHub PRs, HTML reports, documents, images, and output folders get buried inside long event logs and sub-items instead of being one click away.
 
-**Orca Daily Ledger** solves all four **100% locally and read-only**, turning your local Orca SQLite databases and chief assistant `MEMORY.md` into a high-signal right-sidebar command center—with **zero LLM token usage**.
+**Daily Ledger for Orca** solves all four **100% locally and read-only**, turning your local Orca SQLite databases and chief assistant `MEMORY.md` into a high-signal right-sidebar command center—with **zero LLM token usage**.
 
 ---
 
@@ -180,6 +180,7 @@ Yes. Standard paths on Windows, macOS, and Linux are detected automatically, and
 - [x] **v0.1.0**: Read-only multi-channel collector, 4-layer denoising funnel, baseline ledger & status bar badge
 - [x] **v0.2.0 – v0.2.1**: Task-first UI, zero-token deadline/difficulty analyzer, 100–50 satisfaction loop, guarded idempotent Google Calendar sync, 380px narrow sidebar responsiveness
 - [x] **v0.3.0**: Objective progress bars & stage ETAs, multi-source deliverable mining & allowlisted safe launcher drawer, dynamic cross-project conflict veto
+- [x] **v0.3.1**: Align plugin display name with Orca community catalog naming rules (`Daily Ledger for Orca`) and update release docs
 - [ ] **v0.4.0 (Planned)**: Full English/Chinese UI localization & configurable local timezone
 - [ ] **v0.5.0 (Planned)**: Weekly/monthly retrospective rollups & one-click Markdown export
 

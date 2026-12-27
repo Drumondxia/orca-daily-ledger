@@ -1,10 +1,10 @@
 <div align="center">
 
-# 每日决策战报 · Orca Daily Ledger
+# 每日决策战报 · Daily Ledger for Orca
 
 **简体中文** | [English](./README.en.md)
 
-[![Orca Plugin](https://img.shields.io/badge/Orca-Plugin_v0.3.0-0ea5e9?style=flat-square)](https://github.com/Drumondxia/orca-daily-ledger)
+[![Orca Plugin](https://img.shields.io/badge/Orca-Plugin_v0.3.1-0ea5e9?style=flat-square)](https://github.com/Drumondxia/orca-daily-ledger)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](./LICENSE)
 [![Local-Only & Zero Telemetry](https://img.shields.io/badge/Privacy-Local--Only_%26_Zero_Telemetry-8b5cf6?style=flat-square)](#隐私与只读安全架构)
 [![Platform](https://img.shields.io/badge/Platform-Windows_%26_macOS-64748b?style=flat-square)](#安装方式)
@@ -24,7 +24,7 @@
 3. **推进中任务像黑盒**：派出去的复杂任务到底跑到哪一步了、大概还要多久能交付、是不是在等自己拍板，每次都要点进多个会话逐条翻记录。
 4. **验收成果散落各处**：本地预览端口、GitHub PR、HTML 报告、成品文档、截图与输出目录埋在长长的对话和子单评论里，想一键打开验收或定位文件夹非常费劲。
 
-**Orca Daily Ledger** 以 **100% 本地只读、零 Token 消耗** 的方式，将本机 Orca 会话库、事项库、编排调度库与主控 Bot 长期记忆自动聚合为一页高信噪比的「每日决策战报」。
+**Daily Ledger for Orca** 以 **100% 本地只读、零 Token 消耗** 的方式，将本机 Orca 会话库、事项库、编排调度库与主控 Bot 长期记忆自动聚合为一页高信噪比的「每日决策战报」。
 
 ---
 
@@ -192,6 +192,7 @@ orca plugin release-entry .
 - [x] **v0.1.0**：严格只读三端数据采集、四层去噪漏斗、基础战报与状态栏徽章
 - [x] **v0.2.0 – v0.2.1**：首屏任务优先架构、本地零 Token 智能 Deadline/难易度评估、100–50 分满意度闭环、Google 日历二次确认幂等同步、380px 窄栏自适应
 - [x] **v0.3.0**：推进中客观进度条与北京时间 ETA、多源只读成果挖掘与安全白名单打开抽屉、动态跨项目冲突否决
+- [x] **v0.3.1**：适配 Orca 社区插件市场命名规范（`Daily Ledger for Orca`）并同步版本与发布文档
 - [ ] **v0.4.0（规划中）**：面板中英文 UI 国际化和可配置本地时区支持
 - [ ] **v0.5.0（规划中）**：周报 / 月报维度聚合复盘与 Markdown 一键导出
 
